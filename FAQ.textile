@@ -66,6 +66,28 @@ If you have a link or button that returns a document you normally wouldn't view 
 <pre><code>browser.link(:id, 'pdf').download #=> #<IO:0x11ce78c>
 </code></pre> 
 
+h3. How do I visit a list of links from a single page?
+
+This is a common mistake made when visiting a list of links:
+
+<pre><code>links = browser.links.select { |link| link.href =~ /some_string/ }
+links.each do |link|
+  link.click
+  # do some work
+end
+</code></pre> 
+
+The «links» variable contains a list of Link objects, and each link was located on the page when Link#href was called. When the page is changed, the Link object might be in an invalid state.
+Even though the above code might work fine in some situations, the *safest* way of iterating over links is storing *a way of locating* the link rather than the Link object itself, and call Browser#back before clicking the next link in the list: 
+
+<pre><code>hrefs = browser.links.map { |link| link.href if link.href =~ /some_string/ }.compact
+hrefs.each do |href|
+  browser.link(:url, href).click
+  # do some work
+  browser.back
+end
+</code></pre> 
+
 
 h2. Troubleshooting
 
