@@ -1,3 +1,13 @@
+h2. Default how parameters
+
+Every element method has a default how parameter, so that you can only call them with one parameter; the what parameter. However, beware that even if you can code more quickly and your code becomes more compact, it's readability and clarity may suffer.
+
+<pre><code>
+  @browser.button('big').id # Gets the id attribute of a button with value="big" equivalent to
+  @browser.button(:value, 'big').id
+</code></pre>
+
+
 h2. Form elements
 
 |_.Method     |_.Element                                                                                |_.Element class                       |_.Default how parameter |
@@ -45,12 +55,3 @@ h2. Other
 |span                    |<pre><code><span></code></pre>                              |Celerity::Span                   |:id                      |
 |strong                  |<pre><code><strong></code></pre>                            |Celerity::Strong                 |:id                      |
 |ul                      |<pre><code><ul></code></pre>                                |Celerity::Ul                     |:id                      |
-
-h2. Default how parameters
-
-Every element method has a default how parameter, so that you can only call them with one parameter; the what parameter. However, beware that even if you can code more quickly and your code becomes more compact, it's readability and clarity may suffer.
-
-<pre><code>
-  @browser.button('big').id # Gets the id attribute of a button with value="big" equivalent to
-  @browser.button(:value, 'big').id
-</code></pre>
