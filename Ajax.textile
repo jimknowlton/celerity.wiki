@@ -4,10 +4,10 @@ h3. Resynchronize
 
 By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUnit will synchronize Ajax calls made from the main thread (i.e. in response to user actions). From Celerity you can enable this functionality in one of two ways:
 
-1. Enable resynchronization when creating the "Browser":doc_browser instance.
+1. When creating the "Browser":doc_browser instance.
 <pre><code>browser = Celerity::Browser.new(:resynchronize => true)</code></pre>
 
-2. Enable resynchronization for a code block
+2. Ffor a code block
 <pre><code>browser.resynchronized do
    # ... trigger ajax call ...
 end
