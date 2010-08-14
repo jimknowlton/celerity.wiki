@@ -29,7 +29,7 @@ browser.wait
 
 This variant is mentioned in "HtmlUnit's FAQ":hu_faq and is equivalent to calling 
 
-<pre><code>browser.page.getEnclosingWindow.getThreadManager.joinAll(10000)</code></pre>
+<pre><code>browser.page.getEnclosingWindow.getJobManager.waitForAllJobsToFinish(10000)</code></pre>
 
 h3. Wait for a specific condition
 
