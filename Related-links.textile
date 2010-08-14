@@ -7,5 +7,6 @@ h3. Blog posts
 
 h3. Code
 
+* "celerity-viewers":http://github.com/jarib/celerity-viewers/tree/master
 * "celerity-examples":http://github.com/alvinschur/celerity-examples/tree/master
 * "culerity":http://github.com/langalex/culerity/tree/master
