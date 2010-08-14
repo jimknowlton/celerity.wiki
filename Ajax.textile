@@ -7,7 +7,7 @@ By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUni
 1. When creating the "Browser":doc_browser instance.
 <pre><code>browser = Celerity::Browser.new(:resynchronize => true)</code></pre>
 
-2. Ffor a code block
+2. For a code block
 <pre><code>browser.resynchronized do
    # ... trigger ajax call ...
 end
