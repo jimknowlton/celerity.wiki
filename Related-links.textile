@@ -1,0 +1,2 @@
+* "HtmlUnit in JRuby: Celerity as faster Watir":http://mguillem.wordpress.com/2008/05/08/htmlunit-usage-in-jruby-celerity-as-fast-compatible-alternative-to-watir/
+* "Culerity = Full Stack Rails Testing with Cucumber and Celerity":http://upstream-berlin.com/2009/01/28/culerity-full-stack-rails-testing-with-cucumber-and-celerity/
