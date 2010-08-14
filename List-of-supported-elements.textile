@@ -1,50 +1,50 @@
 h2. Form elements
 
 |_.Method     |_.Element                                                                                |_.Element class                       |_.Default how parameter |
-|button       |<pre><button> <input type="submit"> <input type="button"></pre>                          |Celerity::Button                      |:value                  |
-|check_box    |<pre><input type="checkbox"></pre>                                                       |Celerity::CheckBox                    |:name                   |
-|file_field   |<pre><input type="file"></pre>                                                           |Celerity::FileField                   |:name                   |
-|form         |<pre><form></pre>                                                                        |Celerity::Form                        |:name                   |
-|hidden       |<pre><input type="hidden></pre>                                                          |Celerity::Hidden                      |:name                   |
-|label        |<pre><label></pre>                                                                       |Celerity::Label                       |:text                   |
-|option       |<pre><option></pre>                                                                      |Celerity::Option                      |:text                   |
-|radio        |<pre><input type="radio"></pre>                                                          |Celerity::Radio                       |:name                   |
-|select_list  |<pre><select></pre>                                                                      |Celerity::SelectList                  |:name                   |
-|text_field   |<pre><textarea> <input type="text"> <input type="invalid_type"> <input></pre>            |Celerity::TextField                   |:name                   |
+|button       |<pre><code><button> <input type="submit"> <input type="button"></code></pre>                          |Celerity::Button                      |:value                  |
+|check_box    |<pre><code><input type="checkbox"></code></pre>                                                       |Celerity::CheckBox                    |:name                   |
+|file_field   |<pre><code><input type="file"></code></pre>                                                           |Celerity::FileField                   |:name                   |
+|form         |<pre><code><form></code></pre>                                                                        |Celerity::Form                        |:name                   |
+|hidden       |<pre><code><input type="hidden></code></pre>                                                          |Celerity::Hidden                      |:name                   |
+|label        |<pre><code><label></code></pre>                                                                       |Celerity::Label                       |:text                   |
+|option       |<pre><code><option></code></pre>                                                                      |Celerity::Option                      |:text                   |
+|radio        |<pre><code><input type="radio"></code></pre>                                                          |Celerity::Radio                       |:name                   |
+|select_list  |<pre><code><select></code></pre>                                                                      |Celerity::SelectList                  |:name                   |
+|text_field   |<pre><code><textarea> <input type="text"> <input type="invalid_type"> <input></code></pre>            |Celerity::TextField                   |:name                   |
 
 h2. Table elements
 
 |_.Method   |_.Element             |_.Element class                          |_.Default how parameter |
-|cell       |<pre><td></pre>       |Celerity::TableCell                      |:id                     |
-|row        |<pre><tr></pre>       |Celerity::TableRow                       |:id                     |
-|table      |<pre><table></pre>    |Celerity::Table                          |:id                     |
-|tbody      |<pre><tbody></pre>    |Celerity::TableBody                      |:id                     |
-|tfoot      |<pre><tfoot></pre>    |Celerity::TableFooter                    |:id                     |
-|th         |<pre><th></pre>       |Celerity::Th                             |:id                     |
-|thead      |<pre><thead></pre>    |Celerity::TableHeader                    |:id                     |
+|cell       |<pre><code><td></code></pre>       |Celerity::TableCell                      |:id                     |
+|row        |<pre><code><tr></code></pre>       |Celerity::TableRow                       |:id                     |
+|table      |<pre><code><table></code></pre>    |Celerity::Table                          |:id                     |
+|tbody      |<pre><code><tbody></code></pre>    |Celerity::TableBody                      |:id                     |
+|tfoot      |<pre><code><tfoot></code></pre>    |Celerity::TableFooter                    |:id                     |
+|th         |<pre><code><th></code></pre>       |Celerity::Th                             |:id                     |
+|thead      |<pre><code><thead></code></pre>    |Celerity::TableHeader                    |:id                     |
 
 h2. Other
 
 |_.Method                |_.Element                                      |_.Element class                  |_.Default how parameter  |
-|area                    |<pre><area></pre>                              |Celerity::Area                   |:id                      |
-|dd                      |<pre><dd></pre>                                |Celerity::Dd                     |:id                      |
-|div                     |<pre><div></pre>                               |Celerity::Div                    |:id                      |
-|dl                      |<pre><dl></pre>                                |Celerity::Dl                     |:id                      |
-|dt                      |<pre><dt></pre>                                |Celerity::Dt                     |:id                      |
-|em                      |<pre><em></pre>                                |Celerity::Em                     |:id                      |
-|frame                   |<pre><frame> <iframe></pre>                    |Celerity::Frame                  |:name                    |
-|h1, h2, h3, h4, h5, h6  |<pre><h1> <h2> <h3> <h4> <h5> <h6></pre>       |Celerity::H1, Celerity::H2, ...  |:id                      |
-|image                   |<pre><img></pre>                               |Celerity::Image                  |:src                     |
-|li                      |<pre><li></pre>                                |Celerity::Li                     |:id                      |
-|link                    |<pre><a></pre>                                 |Celerity::Link                   |:href                    |
-|map                     |<pre><map></pre>                               |Celerity::Map                    |:id                      |
-|meta                    |<pre><meta></pre>                              |Celerity::Meta                   |:id                      |
-|ol                      |<pre><ol></pre>                                |Celerity::Ol                     |:id                      |
-|p                       |<pre><p></pre>                                 |Celerity::P                      |:id                      |
-|pre                     |<pre><pre></pre></pre>                         |Celerity::Pre                    |:id                      |
-|span                    |<pre><span></pre>                              |Celerity::Span                   |:id                      |
-|strong                  |<pre><strong></pre>                            |Celerity::Strong                 |:id                      |
-|ul                      |<pre><ul></pre>                                |Celerity::Ul                     |:id                      |
+|area                    |<pre><code><area></code></pre>                              |Celerity::Area                   |:id                      |
+|dd                      |<pre><code><dd></code></pre>                                |Celerity::Dd                     |:id                      |
+|div                     |<pre><code><div></code></pre>                               |Celerity::Div                    |:id                      |
+|dl                      |<pre><code><dl></code></pre>                                |Celerity::Dl                     |:id                      |
+|dt                      |<pre><code><dt></code></pre>                                |Celerity::Dt                     |:id                      |
+|em                      |<pre><code><em></code></pre>                                |Celerity::Em                     |:id                      |
+|frame                   |<pre><code><frame> <iframe></code></pre>                    |Celerity::Frame                  |:name                    |
+|h1, h2, h3, h4, h5, h6  |<pre><code><h1> <h2> <h3> <h4> <h5> <h6></code></pre>       |Celerity::H1, Celerity::H2, ...  |:id                      |
+|image                   |<pre><code><img></code></pre>                               |Celerity::Image                  |:src                     |
+|li                      |<pre><code><li></code></pre>                                |Celerity::Li                     |:id                      |
+|link                    |<pre><code><a></code></pre>                                 |Celerity::Link                   |:href                    |
+|map                     |<pre><code><map></code></pre>                               |Celerity::Map                    |:id                      |
+|meta                    |<pre><code><meta></code></pre>                              |Celerity::Meta                   |:id                      |
+|ol                      |<pre><code><ol></code></pre>                                |Celerity::Ol                     |:id                      |
+|p                       |<pre><code><p></code></pre>                                 |Celerity::P                      |:id                      |
+|pre                     |<pre><code><pre></code></pre></pre>                         |Celerity::Pre                    |:id                      |
+|span                    |<pre><code><span></code></pre>                              |Celerity::Span                   |:id                      |
+|strong                  |<pre><code><strong></code></pre>                            |Celerity::Strong                 |:id                      |
+|ul                      |<pre><code><ul></code></pre>                                |Celerity::Ul                     |:id                      |
 
 h2. Default how parameters
 
