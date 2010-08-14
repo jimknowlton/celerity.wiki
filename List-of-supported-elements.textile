@@ -11,7 +11,7 @@ Every element method has a default how parameter, so that you can only call them
 h2. Form elements
 
 |_.Method     |_.Element                                                                                |_.Element class                       |_.Default how parameter |
-|button       |<pre><code><button> <input type="submit"> <input type="button"></code></pre>                          |Celerity::Button                      |:value                  |
+|button       |<pre><code><button> <input type="submit"> <input type="button"> <input type="image"></code></pre>                          |Celerity::Button                      |:value                  |
 |check_box    |<pre><code><input type="checkbox"></code></pre>                                                       |Celerity::CheckBox                    |:name                   |
 |file_field   |<pre><code><input type="file"></code></pre>                                                           |Celerity::FileField                   |:name                   |
 |form         |<pre><code><form></code></pre>                                                                        |Celerity::Form                        |:name                   |
