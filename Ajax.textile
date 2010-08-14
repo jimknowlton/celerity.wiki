@@ -48,8 +48,7 @@ h3. Give me more info!
 
 If none of the above helps, turning on full logging and JavaScript exceptions can possibly provide some useful information:
 
-<pre><code>
-browser = Celerity::Browser.new(:javascript_exceptions => true, :log_level => :all)
+<pre><code>browser = Celerity::Browser.new(:javascript_exceptions => true, :log_level => :all)
 </code></pre> 
 
 
