@@ -1,5 +1,3 @@
-h1. Viewers
-
 Celerity uses "HtmlUnit":http://htmlunit.sourceforge.net/, a headless Java browser library, to interact with web pages, which makes it faster than driving a real browser at the cost of not having any visual feedback from your tests. To work around this you can use one of apps from the "CelerityViewers repo":http://github.com/jarib/celerity-viewers/tree/master to simulate driving a browser. 
 
 Celerity won't actually drive these, but sends an HTML string to the viewer every time the page changes, which takes care of rendering it. The results are far from perfect, but better than nothing. 
