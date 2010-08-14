@@ -19,6 +19,8 @@ This will likely solve your problems if you see warnings like this in Celerity's
 
 h3. Browser#wait
 
+(needs version >= 0.0.5.5)
+
 Wait for Ajax calls to finish by joining all threads. This should be called right *after* the action that triggers the Ajax request, and only applies to the current page.
 
 <pre><code>browser.button(:id, 'foo').click
