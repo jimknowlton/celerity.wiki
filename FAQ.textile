@@ -33,6 +33,41 @@ h3. How do I deal with pages that make Ajax calls?
 
 See "Ajax":http://wiki.github.com/jarib/celerity/ajax.
 
+h3. How do I deal with popups?
+
+Use ClickableElement#click_and_attach. This method returns a new browser instance with the page returned when clicking the element. 
+
+Example:
+
+<pre><code>popup_browser = browser.link(:id, 'popup').click_and_attach
+# do something with popup_browser
+popup_browser.close
+# continue working with browser
+</code></pre> 
+
+h3. How do I deal with JavaScript dialogs or alerts?
+
+HtmlUnit provides a listener interface for alert() and confirm() calls.
+To access this with Celerity, you can use:
+
+<pre><code>browser.add_listener(:alert) { |page, message| ... }</code></pre>
+<pre><code>browser.add_listener(:confirm) { |page, message| ... }</code></pre>
+
+If the value returned from the :confirm block is false, the "Cancel" button will be clicked.
+You can also use Browser#confirm for easier interaction:
+
+<pre><code>browser.confirm(false) do
+   # trigger confirm() call 
+end</code></pre>
+
+h3. How do I download files?
+
+If you have a link or button that returns a document you normally wouldn't view in a browser, you can use ClickableElement#download to get an IO object instead.
+
+<pre><code>browser.link(:id, 'pdf').download #=> #<IO:0x11ce78c>
+</code></pre> 
+
+
 h2. Troubleshooting
 
 h3. Celerity doesn't work with Test::Unit's autorun
