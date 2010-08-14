@@ -1,1 +1,313 @@
-Should convert the "old tutorial":http://celerity.rubyforge.org/wiki/wiki.pl?GettingStarted to textile. 
+h2. Example script explained
+
+<pre><code># You have to include/import the Celerity library
+require "rubygems"
+require "celerity"
+
+# Create a Browser object. Due to Watir compatibility Celerity::IE.new would also work.
+# You can specify options, see HTTP://celerity.rubyforge.org/doc/classes/Celerity/IE.html#M000141
+browser = Celerity::Browser.new
+
+# Tell the browser object to go to HTTP://www.google.com
+browser.goto('HTTP://www.google.com')
+
+# Tell the browser object to find a text field with the name "q" and set the value to "Celerity"
+browser.text_field(:name, 'q').value = 'Celerity'
+
+# Tell the browser object to find a button with the name "btnG" and click it
+browser.button(:name, 'btnG').click
+
+# Output "yay" if the page we are on includes the text "celerity.rubyforge.org"
+puts "yay" if browser.text.include? 'celerity.rubyforge.org'
+</code></pre>
+
+h2. Setting up the browser
+
+Celerity is all about inspecting and manipulating HTML elements. However, before we can start with the fun stuff, we have to include/import Celerity and create a Browser object.
+
+<pre><code># You have to include/import the Celerity library
+require "rubygems"
+require "celerity"
+
+# Create a Browser object
+browser = Celerity::Browser.new
+
+# Browse to HTTP://www.google.com
+browser.goto('HTTP://www.google.com')
+</code></pre>
+
+Only four lines of code, and we're all set! Now, let's talk about how we can find an element we want to inspect or manipulate.
+
+h2. Finding an element
+
+The general syntax for finding an element is:
+
+<pre><code>browser_object.element_method(how_parameter, what_parameter)</code></pre>
+
+ie. @browser.link(:text, "Next")@ which means the first @<a>@ element with the text "Next".
+
+h3. Element method
+
+There's an element method for each supported element or group of elements, i.e. @link@, @div@, @table@, @form@, @text_field@, @select_list@ or @button@. For a full list of supported elements, see http://celerity.rubyforge.org/wiki/wiki.pl?ListOfSupportedHtmlElementsAndTheirDefaultHowParameter.
+
+h3. How Parameter
+
+Note that the how parameter is always a symbol, meaning it has a @:@ in front of it ;)
+
+h2. Search by HTML attributes: @:id@, @:name@, @:value@, @:colspan@, etc.
+
+The how parameter is generally the HTML attribute you want to search by. To find a @<form>@ element with the id _new_user_, you would do something like @browser.form(:id, "new_user")@. To find the first frame with _name="main"_ you can do @browser.frame(:name, "main")@. To find the first table cell with a column span of 3 (@<td colspan="3"></td>@), you'd do @browser.cell(:colspan, "3")@.
+
+In addition to search by attributes, Celerity has a few special how parameters.
+
+h3. :text
+
+The :text parameters searches the "inside" of the element. It ignores HTML markup, but includes all text.
+
+<pre><code><div id="ex1">
+  <a id="yo1" href="HTTP://www.google.com">Google</a>
+</div>
+<div id="ex2">
+  <a id="yo2" href="HTTP://www.google.com">Google<img src="google.png" /></a>
+</div>
+<div id="ex3">
+  <a id="yo3" href="HTTP://www.google.com">Google <span>The best search engine</span></a>
+</div>
+</code></pre>
+
+<pre><code>browser.div(:id, "ex1").link(:text, "Google").id # Would return "yo1"
+browser.div(:id, "ex2").link(:text, "Google").id # Would return "yo2", the <img> is ignored
+
+# Would not work, because even though the <span> and </span> tags are ignored, the text inside of them is not.
+# You can verify this by doing browser.link(:id, "yo3").text which returns "Google The best search engine"
+browser.div(:id, "ex3").link(:text, "Google").id 
+</code></pre>
+
+h3. :index
+
+The :index how parameter is very simple and extremely useful. It just allows you to get the nth element. @browser.li(:index, 4)@ means the 4th @<li>@ element on the page.
+
+h3. :xpath
+
+The :xpath how parameter let's you use XPath (XML Path Language) to find an element.
+
+<pre><code>browser.option(:xpath, "//option[@id='nor']")</code></pre>
+
+The simple (but not very useful) example above would select the first @<option>@ element with the id _nor_.
+
+* XPath on Wikipedia: "http://en.wikipedia.org/wiki/XPath":http://en.wikipedia.org/wiki/XPath
+* XPath tutorial: "http://www.w3schools.com/xpath/default.asp":http://www.w3schools.com/xpath/default.asp
+* XPath reference: "http://www.w3schools.com/xpath/xpath_functions.asp":http://www.w3schools.com/xpath/xpath_functions.asp
+
+h3. What Parameter
+
+The what parameter is what you want to find, and for almost all how parameters it can be both a string or a regular expression, e.g. @browser.p(:id, "lead")@ which means the first @<p>@ element with id _lead_, or @browser.link(:text, /ish/)@ which means the first @<a>@ element that matches the regular expression _/ish/_
+
+The exceptions:
+* @:xpath@ must be a string
+* @:index@ must be an integer
+
+h2. Finding an element inside another element
+
+You can nest the element methods to find element(s) inside another element.
+
+<pre><code><body>
+  <div>
+    <div id="content">
+      <p class="lead">Lead in.</p>
+    </div>
+  </div>
+</body>
+</code></pre>
+
+<pre><code>browser.div(:index, 1).div(:id, "content").p(:class, "lead").text</code></pre>
+
+The example above would return "Lead in.".
+
+h2. Finding an element by multiple criteria
+
+Celerity also supports searching by multiple criteria. Just use a hash:
+
+<pre><code>criteria = {:class => "promo", :index => 4}
+browser.div(criteria)
+
+# or
+browser.div({:class => "promo", :index => 4})
+
+# or
+browser.div(:class => "promo", :index => 4)
+</code></pre>
+
+The example above locates the 4th @<div>@ element with the class of _promo_.
+
+h2. Finding a bunch of elements
+
+All supported HTML elements has their own collection method, e.g. @spans@, @forms@, @lis@, @tables@, @h1s@ and @divs@. For a full list of supported elements, see http://celerity.rubyforge.org/wiki/wiki.pl?ListOfSupportedHtmlElementsAndTheirDefaultHowParameter.
+
+<pre><code>require "rubygems"
+require "celerity"
+
+browser = Celerity::Browser.new
+browser.goto('HTTP://www.google.com')
+
+puts browser.buttons
+</code></pre>
+
+The example above produces something like:
+
+<pre><code>tag:          input
+  name:         btnG
+  type:         submit
+  value:        Google Search
+  text:         Google Search
+tag:          input
+  name:         btnI
+  type:         submit
+  value:        I'm Feeling Lucky
+  text:         I'm Feeling Lucky
+</code></pre>
+
+Collection methods includes "Enumerable":http://www.ruby-doc.org/core/classes/enumerable.html, so you can call methods like @each@, @each_with_index@, @select@ and @collect@ on them. If you want to loop through all @<form>@ elements, you can do something like this:
+
+<pre><code>browser.forms.each do |form|
+      puts form
+    end
+</code></pre>
+
+If you want all @<li>@ elements that has an id that ends with _ish_, you could do:
+
+<pre><code>li_elements = browser.lis.select { |li| li.id =~ /ish$/ }</code></pre>
+
+h2. Inspecting an element including it's attributes
+
+In Celerity you can inspect all HTML attributes just by calling a method with the same name as the attribute you want. If the attribute doesn't exist, the method will return an empty string, "".
+
+<pre><code>browser.div(:index, 1).id                  # Returns the id attribute of the first <div> element
+browser.form(:index, 1).name               # Returns the name attribute of the first <form> element
+browser.text_field(:id, "phone").maxlength # Returns the maxlength attribute of the first text field that has id="phone"
+browser.div(:index, 1).class               # Won't work as expected. See next paragraph.
+</code></pre>
+
+However, there are some special cases:
+
+<pre><code>browser.div(:index, 1).class_name  # Since #class is an instance method in the Ruby Object class, we can't use it. You must use #class_name instead.
+browser.div(:index, 1).text        # Returns the text inside the element recursively
+browser.text_field(:index, 1).type # Return the type attribute, but if the type attribute is missing or invalid, it will return "text" (conforming with the HTML standards)
+</code></pre>
+
+h2. Manipulating elements
+
+The most common actions are
+* Clicking a link
+* Clicking a button
+* Typing something in a text field
+* Selecting something from a select list
+
+h3. Clicking a link
+
+<pre><code># Clicks the first link that has a href attribute that matches the regular expression /delete_user\.jsp/
+browser.link(:href, /delete_user\.jsp/).click
+</code></pre>
+
+h3. Clicking a button
+
+<pre><code># Clicks the first button that has value="Click it"
+browser.button(:value, "Click it").click
+</code></pre>
+
+h3. Typing someting in a text field
+
+<pre><code># Inputs "smith123" into the first text field that has id="username"
+browser.text_field(:id, "username").value = "smith123"
+
+# Types "smith123" into the first text field that has id="username" and triggers Javascript events after each character
+browser.text_field(:id, "username").set("smith123")
+</code></pre>
+
+*Fun fact*: The first method is more than six times faster than the second method, using a 10 byte string.
+
+h3. Selecting something from a select list
+
+<pre><code># Selects the Norway option from the first select list with id="country"
+browser.select_list(:id, "country").select("Norway")
+</code></pre>
+
+h2. Show methods
+
+The show methods outputs every instance of an element and their attributes. Every supported HTML element has its own show method, i.e. @Browser#show_forms@, @Browser#show_tables@, @Browser#show_rows@, @Browser#show_ps@, @Browser#show_maps@ etc. They might be most useful in jirb while developing tests:
+
+<pre><code>[arex] ~> jirb -r rubygems -r celerity                                                                                                                                         [pts/0@asdf 14:37:22]
+irb(main):001:0> browser = Celerity::Browser.new
+=> #<Celerity::IE:0x6a346239 @page=nil, @webclient=#<Java::ComGargoylesoftwareHtmlunit::WebClient:0x151cc2a8
+@java_object=com.gargoylesoftware.htmlunit.WebClient@132fae6c>, @last_url=nil, @error_checkers=[],
+@page_container=#<Celerity::IE:0x6a346239 ...>>
+irb(main):002:0> browser.goto('HTTP://google.com')
+=> "HTTP://google.com"
+irb(main):003:0> browser.show_divs
+Found 4 divs
+1: id="gbar" 
+2: class="gbh" style="left:0" 
+3: class="gbh" style="right:0" 
+4: align="right" id="guser" style="font-size:84%;padding:0 0 4px" width="100%" 
+=> nil
+irb(main):004:0> 
+</code></pre>
+
+h2. This is how you handle Ajax
+
+h3. Problem
+
+As each Ajax call runs in it's own thread, the browser can't (and shouldn't) wait for it to finish. However, this sometimes causes problems in automated web testing. This is a typical example:
+
+<pre><code><form method="post" action="new_user.aspx">
+  <fieldset>
+    <select name="country" id="country" onchange="javascript:someAjaxCallThatUpdatesCountyList();">
+      <option>-- Choose a country</option>
+      <option>Norway</option>
+      <option>Sweden</option>
+    </select>
+    <select name="county" id="county">
+      <option>-- Choose a county</option>
+
+    </select>
+    <input type="submit" name="submit" id="submit" />
+  </fieldset>
+</form>
+</code></pre>
+
+When you select a country, an Ajax call is made with the purpose of updating the county list. If you wanted to use Celerity to submit this form you could do something like this:
+
+<pre><code>require "rubygems"
+require "celerity"
+
+browser = Celerity::Browser.new
+browser.goto('example.htm')
+browser.select_list(:id, "country").select("Norway")
+browser.select_list(:id, "county").option(:text, "Oslo").select # There are many equivalent ways to select an option, so don't be afraid if this looks unfamiliar
+browser.button(:id, "submit").click
+</code></pre>
+
+However, if you run this script, you might see something like this:
+
+<pre><code>Celerity::Exception::UnknownObjectException in ...
+Unable to locate object, using :text and "Oslo"
+</code></pre>
+
+The Ajax call is not finished, therefore the select list has not been updated with the proper counties.
+
+h3. Solution
+
+The solution is to wait until it exists, or more precisely; keep checking if it exists until it does - then stop checking and continue.
+
+<pre><code>require "rubygems"
+require "celerity"
+
+browser = Celerity::Browser.new
+browser.goto('example.htm')
+browser.select_list(:id, "country").select("Norway")
+
+sleep(0.1) until browser.select_list(:id, "county").option(:text, "Oslo").exists # Wait until it exists
+
+browser.select_list(:id, "county").option(:text, "Oslo").select
+browser.button(:id, "submit").click
+</code></pre>
