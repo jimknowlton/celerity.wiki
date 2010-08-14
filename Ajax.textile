@@ -43,6 +43,13 @@ You can set your own timeout in seconds by using the optional argument. The defa
 
 <pre><code>browser.wait_until(80) { browser.div(:id, 'foo').visible? }</code></pre>
 
+h3. Give me more info!
+
+If none of the above helps, turning on full logging and JavaScript exceptions can possibly provide some useful information:
+
+<pre><code>
+browser = Celerity::Browser.new(:javascript_exceptions => true, :log_level => :all)
+</code></pre> 
 
 
 [doc_browser]http://celerity.rubyforge.org/yard/Celerity/Browser.html
