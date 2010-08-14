@@ -1,0 +1,48 @@
+There are several ways to deal with Ajax functionality when using Celerity:
+
+h3. Resynchronize
+
+By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUnit will synchronize Ajax calls made from the main thread (i.e. in response to user actions). From Celerity you can enable this functionality in one of two ways:
+
+1. Enable resynchronization when creating the "Browser":doc_browser instance.
+<pre><code>browser = Celerity::Browser.new(:resynchronize => true)</code></pre>
+
+2. Enable resynchronization for a code block
+<pre><code>browser.resynchronized do
+   # ... trigger ajax call ...
+end
+</code></pre>
+
+This will probably solve your problems if you see warnings like this in Celerity's output:
+
+<pre>Exception in thread "HtmlUnit Managed Thread #38 for WebWindow : XMLHttpRequest.send" java.lang.IllegalThreadStateException: Interrupted while waiting in MultiThreadedHttpConnectionManager</pre>
+
+h3. Browser#join_threads
+
+Wait for Ajax calls to finish by joining all threads. This should be called right *after* the action that triggers the Ajax request, and only applies to the current page.
+
+<pre><code>browser.button(:id, 'foo').click
+browser.join_threads
+</code></pre>
+
+This variant is mentioned in "HtmlUnit's FAQ":hu_faq and is equivalent to calling 
+
+<pre><code>browser.page.getEnclosingWindow.getThreadManager.joinAll(10000)</code></pre>
+
+h3. Wait for a specific condition
+
+Celerity's "Browser":doc_browser class provides some helpers to wait for a specific condition before continuing:
+
+<pre><code>browser.wait_until { browser.div(:id, 'foo').visible? } 
+browser.wait_while { browser.span(:id, 'bar').visible? }
+</code></pre>
+
+You can set your own timeout in seconds by using the optional argument. The default timeout is 30 seconds.
+
+<pre><code> browser.wait_until(80) { browser.div(:id, 'foo').visible? }</code></pre>
+
+
+
+[doc_browser]http://celerity.rubyforge.org/yard/Celerity/Browser.html
+[hu_faq]http://htmlunit.sourceforge.net/faq.html 
+[doc_hu_resync]http://htmlunit.sourceforge.net/apidocs/com/gargoylesoftware/htmlunit/NicelyResynchronizingAjaxController.html
