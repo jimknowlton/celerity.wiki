@@ -1,0 +1,1 @@
+Should convert the "old tutorial":http://celerity.rubyforge.org/wiki/wiki.pl?GettingStarted to textile. 
