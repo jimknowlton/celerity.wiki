@@ -1,5 +1,3 @@
-h1. FAQ
-
 h3. Why doesn't Celerity recognize elements identified with non-ASCII characters?
 
 Celerity encodes all strings as UTF-8, so you should save your test scripts as UTF-8 as well. 
