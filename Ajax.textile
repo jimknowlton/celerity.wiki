@@ -13,7 +13,7 @@ By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUni
 end
 </code></pre>
 
-This will probably solve your problems if you see warnings like this in Celerity's output:
+This will likely solve your problems if you see warnings like this in Celerity's output:
 
 <pre>Exception in thread "HtmlUnit Managed Thread #38 for WebWindow : XMLHttpRequest.send" java.lang.IllegalThreadStateException: Interrupted while waiting in MultiThreadedHttpConnectionManager</pre>
 
