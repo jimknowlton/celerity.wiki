@@ -1,4 +1,4 @@
-h3. Why doesn't Celerity recognize elements identified with non-ASCII characters?
+h3. How can I find elements that use non-ASCII characters?
 
 Celerity encodes all strings as UTF-8, so if you save your test scripts as UTF-8 everything should work fine. 
 To make Watir use UTF-8, add this line to your test suite ("WTR-219":http://jira.openqa.org/browse/WTR-219): 
