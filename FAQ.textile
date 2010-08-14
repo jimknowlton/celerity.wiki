@@ -26,8 +26,7 @@ To make Watir use UTF-8, add this line to your test suite ("WTR-219":http://jira
 
 h3. Can I watch my tests execute? 
 
-Celerity uses HtmlUnit, a headless Java browser library, to interact with web pages, which makes it a lot faster than driving
-a real browser at the cost of not having any visual feedback from your tests. To work around this you can use one of apps from the "CelerityViewers repo":http://github.com/jarib/celerity-viewers/tree/master to simulate driving a browser. Celerity won't actually drive these, but sends them an HTML string over DRb on every page load.   
+See "Viewers":http://wiki.github.com/jarib/celerity/viewers.
 
 h3. How do I deal with pages that make Ajax calls?
 
