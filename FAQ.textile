@@ -11,7 +11,7 @@ or set it later
 h3. Finding elements by :index is not doing what I expect.
 
 To stay compatible with Watir, locating elements by :index or fetching elements from ElementCollection subclasses is 1-indexed.
-To change this to zero-index, you can set
+To change this to zero-index, versions >= 0.0.6.10 lets you set
 
 <pre><code>Celerity.index_offset = 0</code></pre>
 
