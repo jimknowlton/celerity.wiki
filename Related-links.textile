@@ -6,6 +6,7 @@ h3. Blog posts
 * "Installing a full BDD stack (Ruby tools)":http://aviewfromafar.net/2008/10/25/adventures-in-merbddland-2b-installing-a-full-bdd-stack-ruby-tools
 * "Blackboxtesting av webapplikasjoner i Ruby med HtmlUnit og IE":http://www.usit.uio.no/saus/blogg/ruby_tester.html (in norwegian)
 * "Cucumber and Celerity - testing unobtrusive javascript":http://drogomir.com/blog/2009/6/16/cucumber-and-celerity-testing-unobtrusive-javascript
+* "Culerity and Celerity, JavaScript enabled testing in Cucumber":http://www.pmamediagroup.com/2009/06/culerity-and-celerity-javascript-enabled-testing-in-cucumber/
 
 h3. Code
 
