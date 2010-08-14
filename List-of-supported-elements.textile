@@ -1,0 +1,45 @@
+h2. List of supported HTML elements and their default how parameter
+
+Every element method has a default how parameter, so that you can only call them with one parameter; the what parameter. However, beware that even if you can code more quickly and your code becomes more compact, it's readability and clarity may suffer.
+
+<pre><code>
+  @browser.button('big').id # Gets the id attribute of a button with value="big" equivalent to
+  @browser.button(:value, 'big').id
+</code></pre>
+
+h2. Form elements
+
+|_.Method     |_.Element                                                                                |_.Element class                       |_.Default how parameter |
+|form         |<pre><form></pre>                                                                        |Celerity::Form                        |:name                   |
+|label        |<pre><label></pre>                                                                       |Celerity::Label                       |:text                   |
+|button       |<pre><button> <input type="submit"> <input type="button"></pre>                          |Celerity::Button                      |:value                  |
+|file_field   |<pre><input type="file"></pre>                                                           |Celerity::FileField                   |:name                   |
+|text_field   |<pre><textarea> <input type="text"> <input type="invalid_type"> <input></pre>            |Celerity::TextField                   |:name                   |
+|hidden       |<pre><input type="hidden></pre>                                                          |Celerity::Hidden                      |:name                   |
+|select_list  |<pre><select></pre>                                                                      |Celerity::SelectList                  |:name                   |
+|option       |<pre><option></pre>                                                                      |Celerity::Option                      |:text                   |
+|check_box    |<pre><input type="checkbox"></pre>                                                       |Celerity::CheckBox                    |:name                   |
+|radio        |<pre><input type="radio"></pre>                                                          |Celerity::Radio                       |:name                   |
+
+h2. Table elements
+
+|_.Method   |_.Element             |_.Element class                          |_.Default how parameter |
+|table      |<pre><table></pre>    |Celerity::Table                          |:id                     |
+|row        |<pre><tr></pre>       |Celerity::TableRow                       |:id                     |
+|cell       |<pre><td></pre>       |Celerity::TableCell                      |:id                     |
+|tbody      |<pre><tbody></pre>    |Celerity::TableBody                      |:id                     |
+
+h2. Other
+
+|_.Method                |_.Element                                      |_.Element class                  |_.Default how parameter  |
+|frame                   |<pre><frame> <iframe></pre>                    |Celerity::Frame                  |:name                    |
+|link                    |<pre><a></pre>                                 |Celerity::Link                   |:href                    |
+|image                   |<pre><img></pre>                               |Celerity::Image                  |:src                     |
+|li                      |<pre><li></pre>                                |Celerity::Li                     |:id                      |
+|map                     |<pre><map></pre>                               |Celerity::Map                    |:id                      |
+|area                    |<pre><area></pre>                              |Celerity::Area                   |:id                      |
+|span                    |<pre><span></pre>                              |Celerity::Span                   |:id                      |
+|p                       |<pre><p></pre>                                 |Celerity::P                      |:id                      |
+|pre                     |<pre><pre></pre></pre>                         |Celerity::Pre                    |:id                      |
+|div                     |<pre><div></pre>                               |Celerity::Div                    |:id                      |
+|h1, h2, h3, h4, h5, h6  |<pre><h1> <h2> <h3> <h4> <h5> <h6></pre>       |Celerity::H1, Celerity::H2, ...  |:id                      |
