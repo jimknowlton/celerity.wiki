@@ -39,7 +39,7 @@ browser.wait_while { browser.span(:id, 'bar').visible? }
 
 You can set your own timeout in seconds by using the optional argument. The default timeout is 30 seconds.
 
-<pre><code> browser.wait_until(80) { browser.div(:id, 'foo').visible? }</code></pre>
+<pre><code>browser.wait_until(80) { browser.div(:id, 'foo').visible? }</code></pre>
 
 
 
