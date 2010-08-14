@@ -1,0 +1,18 @@
+Celerity includes two rake tasks to build jar files of the library.
+
+<pre>
+$ rake jar:fat                  
+$ rake jar:tiny                 
+</pre>
+
+This will also work inside the gem dir, if you haven't cloned the repo.
+
+The fat jar will compile Celerity and create *pkg/celerity-complete-X.X.X.jar*, which includes HtmlUnit + all its dependecies inside the jar. To use it from your JRuby code:
+
+<pre>
+require 'celerity-complete-X.X.X.jar'
+require 'celerity'
+</pre>
+
+
+The tiny jar will compile Celerity and create *pkg/celerity-X.X.X.jar*. You will need to have HtmlUnit + dependencies somewhere handy (like your CLASSPATH), and then require them before you @require "celerity"@.
