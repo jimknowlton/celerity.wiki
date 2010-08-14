@@ -8,7 +8,8 @@ By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUni
 <pre><code>browser = Celerity::Browser.new(:resynchronize => true)</code></pre>
 
 2. For a code block
-<pre><code>browser.resynchronized do
+<pre><code>
+browser.resynchronized do
    # ... trigger ajax call ...
 end
 </code></pre>
