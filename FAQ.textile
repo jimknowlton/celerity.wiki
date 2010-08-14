@@ -13,7 +13,7 @@ h3. Finding elements by :index is not doing what I expect.
 To stay compatible with Watir, locating elements by :index or fetching elements from ElementCollection subclasses is 1-indexed.
 To change this to zero-index, you can set
 
-<pre><code>Celerity.index_offset = 0</pre></code>
+<pre><code>Celerity.index_offset = 0</code></pre>
 
 h3. How can I find elements that use non-ASCII characters?
 
