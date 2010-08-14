@@ -15,3 +15,14 @@ a real browser at the cost of not having any visual feedback from your tests. To
 h3. How do I deal with pages that make Ajax calls?
 
 See "Ajax":http://wiki.github.com/jarib/celerity/ajax.
+
+h2. Troubleshooting
+
+h3. Celerity doesn't work with Test::Unit's autorun
+
+This is caused by a "JRuby bug":http://jira.codehaus.org/browse/JRUBY-3226 in versions pre-1.2. 
+Update to JRuby trunk/1.2 to get rid of this problem.
+
+h3. I'm getting an error from DRb
+
+This is caused by a "JRuby bug":http://jira.codehaus.org/browse/JRUBY-3326, and only appears when running off jruby-complete.jar. Until the bug is fixed, you can solve the problem by doing a proper install of JRuby.
