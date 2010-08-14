@@ -1,0 +1,1 @@
+You can find YARD documentation "here":http://celerity.rubyforge.org/yard/.
