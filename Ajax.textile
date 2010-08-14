@@ -17,12 +17,12 @@ This will likely solve your problems if you see warnings like this in Celerity's
 
 <pre>Exception in thread "HtmlUnit Managed Thread #38 for WebWindow : XMLHttpRequest.send" java.lang.IllegalThreadStateException: Interrupted while waiting in MultiThreadedHttpConnectionManager</pre>
 
-h3. Browser#join_threads
+h3. Browser#wait
 
 Wait for Ajax calls to finish by joining all threads. This should be called right *after* the action that triggers the Ajax request, and only applies to the current page.
 
 <pre><code>browser.button(:id, 'foo').click
-browser.join_threads
+browser.wait
 </code></pre>
 
 This variant is mentioned in "HtmlUnit's FAQ":hu_faq and is equivalent to calling 
