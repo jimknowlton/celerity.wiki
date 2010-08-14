@@ -21,7 +21,7 @@ h2. Troubleshooting
 h3. Celerity doesn't work with Test::Unit's autorun
 
 This is caused by a "JRuby bug":http://jira.codehaus.org/browse/JRUBY-3226 in versions pre-1.2. 
-Update to JRuby trunk/1.2 to get rid of this problem.
+Update to JRuby >= 1.2 to get rid of this problem.
 
 h3. I'm getting an error from DRb
 
