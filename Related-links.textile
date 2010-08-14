@@ -4,6 +4,7 @@ h3. Blog posts
 * "Culerity = Full Stack Rails Testing with Cucumber and Celerity":http://upstream-berlin.com/2009/01/28/culerity-full-stack-rails-testing-with-cucumber-and-celerity/
 * "GeekUp Sheffield VI: From Specification to Success (slides)":http://aviewfromafar.net/2008/10/2/geekup-sheffield-vi-from-specification-to-success
 * "Installing a full BDD stack (Ruby tools)":http://aviewfromafar.net/2008/10/25/adventures-in-merbddland-2b-installing-a-full-bdd-stack-ruby-tools
+* "Blackboxtesting av webapplikasjoner i Ruby med HtmlUnit og IE":http://www.usit.uio.no/saus/blogg/ruby_tester.html (in norwegian)
 
 h3. Code
 
