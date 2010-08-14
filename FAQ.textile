@@ -1,3 +1,13 @@
+h3. How do I turn off logging? It's killing me!
+
+Either instantiate the Browser with
+
+<pre><code>browser = Celerity::Browser.new(:log_level => :off)</code></pre>
+
+or set it later
+
+<pre><code>browser.log_level = :off</code></pre>
+
 h3. How can I find elements that use non-ASCII characters?
 
 Celerity encodes all strings as UTF-8, so if you save your test scripts as UTF-8 everything should work fine. 
