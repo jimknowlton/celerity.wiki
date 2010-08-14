@@ -27,7 +27,7 @@ It also lets you disable the functionality altogether:
 
 <pre><code>Celerity::Browser.new(:viewer => false)</code></pre>
 
-By default, Celerity will try to connect to "localhost:6429", and simply ignore any _Errno::ECONNREFUSED_ errors. If you manually specify a host/port, errors will not be ignored.
+By default, the Browser will try to connect to "localhost:6429" when instantiated, and if it fails just skip trying any more. If you manually specify a host/port and the connection is refused, Errno::ECONNREFUSED will be raised.
 
 h2. Protocol
 
