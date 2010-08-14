@@ -27,7 +27,7 @@ It also lets you disable the functionality altogether:
 
 <pre><code>Celerity::Browser.new(:viewer => false)</code></pre>
 
-By default, the Browser will try to connect to "localhost:6429" when instantiated, and if it fails just skip trying any more. If you manually specify a host/port and the connection is refused, Errno::ECONNREFUSED will be raised.
+By default, the Browser will try to connect to "localhost:6429" when instantiated. If the connection fails, the browser _will not_ raise any errors and not check again for the lifetime of the object (i.e. not until you create a new Browser).
 
 h2. Protocol
 
