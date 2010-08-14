@@ -8,6 +8,8 @@ or set it later
 
 <pre><code>browser.log_level = :off</code></pre>
 
+See also the "full list":http://celerity.rubyforge.org/yard/Celerity/Browser.html#initialize-instance_method of supported options.
+
 h3. Finding elements by :index is not doing what I expect.
 
 To stay compatible with Watir, locating elements by :index or fetching elements from ElementCollection subclasses is 1-indexed.
