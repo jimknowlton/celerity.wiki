@@ -2,7 +2,7 @@ h3. Blog posts
 
 * "Cucumber and Celerity - testing unobtrusive javascript":http://drogomir.com/blog/2009/6/16/cucumber-and-celerity-testing-unobtrusive-javascript
 * "Culerity and Celerity, JavaScript enabled testing in Cucumber":http://www.pmamediagroup.com/2009/06/culerity-and-celerity-javascript-enabled-testing-in-cucumber/
-* Celerity: first impressions:"http://watirmelon.com/2009/08/31/celerity-first-impressions/"
+* "Celerity: first impressions:"http://watirmelon.com/2009/08/31/celerity-first-impressions/
 * "HtmlUnit in JRuby: Celerity as faster Watir":http://mguillem.wordpress.com/2008/05/08/htmlunit-usage-in-jruby-celerity-as-fast-compatible-alternative-to-watir/
 * "Culerity = Full Stack Rails Testing with Cucumber and Celerity":http://upstream-berlin.com/2009/01/28/culerity-full-stack-rails-testing-with-cucumber-and-celerity/
 * "GeekUp Sheffield VI: From Specification to Success (slides)":http://aviewfromafar.net/2008/10/2/geekup-sheffield-vi-from-specification-to-success
