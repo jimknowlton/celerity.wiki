@@ -10,7 +10,7 @@ By using HtmlUnit's "NicelyResynchronizingAjaxController":doc_hu_resync, HtmlUni
 2. For a code block
 <pre><code>
 browser.resynchronized do
-   # ... trigger ajax call ...
+   browser.link(:id, 'foo').click
 end
 </code></pre>
 
