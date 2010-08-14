@@ -41,7 +41,7 @@ Celerity will open a TCP connection to the server and keep the connection open u
 
 <pre>"Content-Length: «number of bytes»\n\n«json data»"</pre>
 
-Example: 
+Example (can't get GH to render this 100%): 
 <pre><code>Content-Length: 81
 
 {"html":"<html>...<\/html>","url":"http:\/\/example.com","method":"page_changed"}</code></pre>
