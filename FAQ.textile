@@ -88,6 +88,13 @@ hrefs.each do |href|
 end
 </code></pre> 
 
+h3. How do I specify to ignore SSL errors while testing?
+
+You need to specify this with HtmlUnit:
+
+<pre><code>@b = Celerity::Browser.new
+@b.webclient.setUseInsecureSSL true
+</code></pre>
 
 h2. Troubleshooting
 
