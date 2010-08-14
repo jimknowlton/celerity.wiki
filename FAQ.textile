@@ -1,6 +1,6 @@
 h3. Why doesn't Celerity recognize elements identified with non-ASCII characters?
 
-Celerity encodes all strings as UTF-8, so you should save your test scripts as UTF-8 as well. 
+Celerity encodes all strings as UTF-8, so if you save your test scripts as UTF-8 everything should work fine. 
 To make Watir use UTF-8, add this line to your test suite: WIN32OLE.codepage = WIN32OLE::CP_UTF8. ("WTR-219":http://jira.openqa.org/browse/WTR-219)
 
 h3. Can I watch my tests execute? 
