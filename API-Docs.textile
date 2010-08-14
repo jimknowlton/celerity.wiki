@@ -1,1 +1,2 @@
-You can find YARD documentation "here":http://celerity.rubyforge.org/yard/.
+You can find up-to-date API docs "right here on GitHub"::http://docs.github.com/jarib/celerity/
+The "documentation on Rubyforge":http://celerity.rubyforge.org/yard/ will be kept in sync with releases made there.
