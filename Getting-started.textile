@@ -297,7 +297,9 @@ The Ajax call is not finished, therefore the select list has not been updated wi
 
 h3. Solution
 
-The solution is to wait until it exists, or more precisely; keep checking if it exists until it does - then stop checking and continue.
+See "this page":http://wiki.github.com/jarib/celerity/ajax
+
+One solution is to wait until it exists, or more precisely; keep checking if it exists until it does - then stop checking and continue.
 
 <pre><code>require "rubygems"
 require "celerity"
