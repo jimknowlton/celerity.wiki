@@ -48,7 +48,7 @@ ie. @browser.link(:text, "Next")@ which means the first @<a>@ element with the t
 
 h3. Element method
 
-There's an element method for each supported element or group of elements, i.e. @link@, @div@, @table@, @form@, @text_field@, @select_list@ or @button@. For a full list of supported elements, see http://celerity.rubyforge.org/wiki/wiki.pl?ListOfSupportedHtmlElementsAndTheirDefaultHowParameter.
+There's an element method for each supported element or group of elements, i.e. @link@, @div@, @table@, @form@, @text_field@, @select_list@ or @button@. For a full list of supported elements, see [[List of supported elements]].
 
 h3. How Parameter
 
@@ -142,7 +142,7 @@ The example above locates the 4th @<div>@ element with the class of _promo_.
 
 h2. Finding a bunch of elements
 
-All supported HTML elements has their own collection method, e.g. @spans@, @forms@, @lis@, @tables@, @h1s@ and @divs@. For a full list of supported elements, see http://celerity.rubyforge.org/wiki/wiki.pl?ListOfSupportedHtmlElementsAndTheirDefaultHowParameter.
+All supported HTML elements has their own collection method, e.g. @spans@, @forms@, @lis@, @tables@, @h1s@ and @divs@. For a full list of supported elements, see the [[List of supported elements]].
 
 <pre><code>require "rubygems"
 require "celerity"
