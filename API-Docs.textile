@@ -1,2 +1,1 @@
-You can find up-to-date API docs "right here on GitHub":http://docs.github.com/jarib/celerity/ or at "rdoc.info":http://rdoc.info/projects/jarib/celerity.
-The "documentation on Rubyforge":http://celerity.rubyforge.org/yard/ will be kept in sync with releases made there.
+You can find up-to-date API docs "here":http://docs.github.com/jarib/celerity/.
