@@ -90,11 +90,7 @@ end
 
 h3. How do I specify to ignore SSL errors while testing?
 
-You need to specify this with HtmlUnit:
-
-<pre><code>@b = Celerity::Browser.new
-@b.webclient.setUseInsecureSSL true
-</code></pre>
+<pre><code>Celerity::Browser.new(:secure_ssl => false)</code></pre>
 
 h2. Troubleshooting
 
