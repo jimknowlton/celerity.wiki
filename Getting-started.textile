@@ -80,7 +80,7 @@ browser.div(:id, "ex2").link(:text, "Google").id # Would return "yo2", the <img>
 
 # Would not work, because even though the <span> and </span> tags are ignored, the text inside of them is not.
 # You can verify this by doing browser.link(:id, "yo3").text which returns "Google The best search engine"
-browser.div(:id, "ex3").link(:text, "Google").id 
+browser.div(:id, "ex3").link(:text, "Google").id
 </code></pre>
 
 h3. :index
@@ -178,7 +178,7 @@ If you want all @<li>@ elements that has an id that ends with _ish_, you could d
 
 <pre><code>li_elements = browser.lis.select { |li| li.id =~ /ish$/ }</code></pre>
 
-h2. Inspecting an element including it's attributes
+h2. Inspecting an element including its attributes
 
 In Celerity you can inspect all HTML attributes just by calling a method with the same name as the attribute you want. If the attribute doesn't exist, the method will return an empty string, "".
 
@@ -230,27 +230,6 @@ h3. Selecting something from a select list
 
 <pre><code># Selects the Norway option from the first select list with id="country"
 browser.select_list(:id, "country").select("Norway")
-</code></pre>
-
-h2. Show methods
-
-The show methods outputs every instance of an element and their attributes. Every supported HTML element has its own show method, i.e. @Browser#show_forms@, @Browser#show_tables@, @Browser#show_rows@, @Browser#show_ps@, @Browser#show_maps@ etc. They might be most useful in jirb while developing tests:
-
-<pre><code>[arex] ~> jirb -r rubygems -r celerity                                                                                                                                         [pts/0@asdf 14:37:22]
-irb(main):001:0> browser = Celerity::Browser.new
-=> #<Celerity::IE:0x6a346239 @page=nil, @webclient=#<Java::ComGargoylesoftwareHtmlunit::WebClient:0x151cc2a8
-@java_object=com.gargoylesoftware.htmlunit.WebClient@132fae6c>, @last_url=nil, @error_checkers=[],
-@page_container=#<Celerity::IE:0x6a346239 ...>>
-irb(main):002:0> browser.goto('HTTP://google.com')
-=> "HTTP://google.com"
-irb(main):003:0> browser.show_divs
-Found 4 divs
-1: id="gbar" 
-2: class="gbh" style="left:0" 
-3: class="gbh" style="right:0" 
-4: align="right" id="guser" style="font-size:84%;padding:0 0 4px" width="100%" 
-=> nil
-irb(main):004:0> 
 </code></pre>
 
 h2. This is how you handle Ajax
